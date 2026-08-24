@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday Manjeet 🎂</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", Arial, sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #12002f, #3b0764, #7e22ce);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Animated background */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: rgba(255, 0, 170, 0.25);
+      filter: blur(120px);
+      border-radius: 50%;
+      top: -150px;
+      left: -150px;
+      animation: float 7s infinite alternate ease-in-out;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      background: rgba(0, 200, 255, 0.2);
+      filter: blur(120px);
+      border-radius: 50%;
+      bottom: -150px;
+      right: -150px;
+      animation: float 8s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes float {
+      from {
+        transform: translate(0, 0);
+      }
+      to {
+        transform: translate(80px, 60px);
+      }
+    }
+
+    .container {
+      width: 92%;
+      max-width: 750px;
+      padding: 40px 25px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 30px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 2;
+      animation: appear 1.2s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(0.85) translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .emoji {
+      font-size: 55px;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    h1 {
+      margin-top: 10px;
+      font-size: clamp(2.3rem, 8vw, 4.5rem);
+      line-height: 1.1;
+      background: linear-gradient(90deg, #fff, #ffd6ff, #fff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s infinite linear;
+      background-size: 200%;
+    }
+
+    @keyframes shine {
+      from {
+        background-position: 0%;
+      }
+      to {
+        background-position: 200%;
+      }
+    }
+
+    .name {
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      font-weight: 800;
+      color: #ffd166;
+      text-shadow: 0 0 25px rgba(255, 209, 102, 0.6);
+      margin: 10px 0 20px;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #f4eaff;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .message strong {
+      color: #ffd166;
+    }
+
+    /* Cake */
+    .cake {
+      width: 170px;
+      height: 100px;
+      background: linear-gradient(#ff80ab, #e84393);
+      border-radius: 15px 15px 25px 25px;
+      margin: 70px auto 20px;
+      position: relative;
+      box-shadow: 0 15px 30px rgba(0,0,0,.25);
+    }
+
+    .cake::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 30px;
+      background: #ffb3c6;
+      border-radius: 50%;
+      left: -10px;
+      top: -15px;
+    }
+
+    .cake::after {
+      content: "🍓  🍓  🍓";
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 45px;
+      font-size: 20px;
+    }
+
+    .candle {
+      width: 12px;
+      height: 45px;
+      background: #fff;
+      position: absolute;
+      left: 50%;
+      top: -55px;
+      transform: translateX(-50%);
+      border-radius: 5px;
+    }
+
+    .flame {
+      width: 18px;
+      height: 25px;
+      background: #ffd166;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      position: absolute;
+      top: -25px;
+      left: -3px;
+      box-shadow: 0 0 20px #ffd166;
+      animation: flame 0.6s infinite alternate;
+    }
+
+    @keyframes flame {
+      from {
+        transform: rotate(-45deg) scale(1);
+      }
+      to {
+        transform: rotate(-45deg) scale(1.15);
+      }
+    }
+
+    .button {
+      border: none;
+      outline: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #3b0764;
+      background: #ffd166;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 25px rgba(255, 209, 102, 0.3);
+    }
+
+    .button:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 30px rgba(255, 209, 102, 0.5);
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 0.85rem;
+      color: #d9c5e8;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 15px;
+      top: -20px;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .container {
+        padding: 35px 18px;
+        border-radius: 25px;
+      }
+
+      .emoji {
+        font-size: 45px;
+      }
+
+      .message {
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      .cake {
+        margin-top: 65px;
+      }
+
+      .button {
+        width: 90%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="emoji">🎉</div>
+
+    <h1>Happy Birthday</h1>
+
+    <div class="name">MANJEET ❤️</div>
+
+    <p class="message">
+      To my <strong>best friend</strong> — thank you for all the
+      crazy memories, endless laughs, random conversations and
+      unforgettable moments we've shared. 🫂
+      <br><br>
+      I hope this year brings you everything you've wished for,
+      loads of happiness, success and amazing adventures.
+      <br><br>
+      Stay the same amazing person you are! ❤️
+      <br><br>
+      <strong>Happy Birthday, bro! 🥳🎂</strong>
+    </p>
+
+    <div class="cake">
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+
+    <button class="button" onclick="celebrate()">
+      🎊 Celebrate! 🎊
+    </button>
+
+    <div class="footer">
+      Made with ❤️ for my best friend Manjeet
+    </div>
+
+  </div>
+
+  <script>
+
+    function createConfetti() {
+
+      const colors = [
+        "#ff4d6d",
+        "#ffd166",
+        "#06d6a0",
+        "#4cc9f0",
+        "#ffffff",
+        "#c77dff"
+      ];
+
+      for (let i = 0; i < 120; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+
+        confetti.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.width =
+          Math.random() * 8 + 5 + "px";
+
+        confetti.style.height =
+          Math.random() * 12 + 8 + "px";
+
+        confetti.style.animationDuration =
+          Math.random() * 3 + 2 + "s";
+
+        confetti.style.animationDelay =
+          Math.random() * 1.5 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 6000);
+      }
+    }
+
+    function celebrate() {
+      createConfetti();
+    }
+
+    // Automatic confetti when page loads
+    window.onload = function () {
+      setTimeout(createConfetti, 500);
+    };
+
+  </script>
+
+</body>
+</html>
